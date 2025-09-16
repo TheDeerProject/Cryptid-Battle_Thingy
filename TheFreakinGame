@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Deer vs Wolf: Cryptid Clash</title>
+  <style>
+    body {
+      background-color: #0a0a0a;
+      color: #f0f0f0;
+      font-family: monospace;
+      text-align: center;
+      padding: 40px;
+    }
+    h1 {
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #333;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-size: 1em;
+      margin: 10px;
+    }
+    button:hover {
+      background-color: #555;
+    }
+    #output {
+      margin-top: 30px;
+      font-size: 1.2em;
+      white-space: pre-wrap;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>🦌🐺 Deer vs Wolf: Cryptid Clash</h1>
+  <button onclick="generateBattle()">Summon Combatants</button>
+  <div id="output"></div>
+
+  <script>
+    function randomFrom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function generateDeer() {
+      const names = ["Snivblort", "Tarnhoof", "Blorbin", "Glimtwig", "Fungorb"];
+      const quirks = [
+        "screams at mushrooms",
+        "collects haunted pinecones",
+        "believes in antler astrology",
+        "is banned from three glades",
+        "hosts a podcast about bark"
+      ];
+      const lore = [
+        "Once tried to eat the moon.",
+        "Was cursed by a squirrel witch.",
+        "Knows the true name of moss.",
+        "Loved a tree. The tree did not love back.",
+        "Invented forest taxes by accident."
+      ];
+      return {
+        name: randomFrom(names),
+        age: Math.floor(Math.random() * 35) + 1,
+        size: (Math.random() * 3 + 3).toFixed(1),
+        alignment: randomFrom(["Chaotic Moss", "Lawful Antler", "Neutral Sap"]),
+        quirk: randomFrom(quirks),
+        lore: randomFrom(lore)
+      };
+    }
+
+    function generateWolf() {
+      const names = ["Grimjaw", "Snarlfang", "Velvethowl", "Murkbite", "Ashpelt"];
+      const quirks = [
+        "howls exclusively in Latin",
+        "is allergic to moonlight",
+        "sniffs ghosts recreationally",
+        "hosts a conspiracy podcast about squirrels",
+        "is 80% teeth, 20% unresolved trauma"
+      ];
+      const lore = [
+        "Bit the moon once. Regrets nothing.",
+        "Was raised by owls.",
+        "Banished for dramatic monologues.",
+        "Knows the true name of fire.",
+        "Tried to join a deer cult. Was rejected."
+      ];
+      return {
+        name: randomFrom(names),
+        age: Math.floor(Math.random() * 15) + 1,
+        size: (Math.random() * 2 + 4).toFixed(1),
+        alignment: randomFrom(["Chaotic Fang", "Lawful Snarl", "Neutral Growl"]),
+        quirk: randomFrom(quirks),
+        lore: randomFrom(lore)
+      };
+    }
+
+    function generateBattle() {
+      const deer = generateDeer();
+      const wolf = generateWolf();
+
+      const outcome = randomFrom([
+        `${deer.name} wins by confusing ${wolf.name} with existential riddles.`,
+        `${wolf.name} wins after emotionally destabilizing ${deer.name} with a howl about taxes.`,
+        `They both get distracted and start a podcast together.`,
+        `The forest intervenes. No one wins. Everyone becomes moss.`,
+        `${deer.name} and ${wolf.name} fall in love and vanish into legend.`,
+        `A pinecone explodes. The battle is postponed indefinitely.`
+      ]);
+
+      const text = `
+🦌 Deer Combatant:
+Name: ${deer.name}
+Age: ${deer.age}
+Size: ${deer.size} ft
+Alignment: ${deer.alignment}
+Quirk: ${deer.quirk}
+Lore: ${deer.lore}
+
+🐺 Wolf Combatant:
+Name: ${wolf.name}
+Age: ${wolf.age}
+Size: ${wolf.size} ft
+Alignment: ${wolf.alignment}
+Quirk: ${wolf.quirk}
+Lore: ${wolf.lore}
+
+⚔️ Outcome:
+${outcome}
+`;
+      document.getElementById("output").textContent = text;
+    }
+  </script>
+</body>
+</html>
